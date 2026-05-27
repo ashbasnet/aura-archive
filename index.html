@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Aura Archive — Slow Fashion, Timeless Luxury</title>
+<meta name="description" content="Aura Archive curates ethically sourced, timeless garments and limited-edition designer collaborations. Discover quiet luxury in Melbourne."/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="css/style.css"/>
+<style>
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center 30%}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.15),rgba(0,0,0,.55));z-index:1}
+.hero-ct{position:relative;z-index:2;max-width:800px;padding:0 24px}
+.hero-ct .eyebrow{color:var(--gold2)}
+.hero-ct h1{color:#fff;font-style:italic;font-size:clamp(3.4rem,7.5vw,7rem);line-height:1.04;margin-bottom:22px;text-shadow:0 2px 40px rgba(0,0,0,.25)}
+.hero-ct p{color:rgba(255,255,255,.72);font-size:1.05rem;max-width:520px;margin:0 auto 40px;line-height:1.9}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.hero-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.4);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;animation:bob 2.2s ease-in-out infinite}
+.hero-scroll i{font-size:1.1rem;color:var(--gold2)}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(10px)}}
+
+.mqbar{background:var(--char);overflow:hidden;padding:13px 0;border-top:1px solid rgba(255,255,255,.04)}
+.mqin{display:flex;white-space:nowrap;animation:mq 30s linear infinite}
+.mqin span{font-family:var(--serif);font-style:italic;font-size:.92rem;color:rgba(180,154,106,.7);padding:0 48px;flex-shrink:0}
+.mqin span::before{content:'✦';margin-right:48px;color:rgba(180,154,106,.25)}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.col-sec{background:var(--cream2)}
+.col-hdr{text-align:center;padding:72px 0 52px}
+.col-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.col-card{position:relative;overflow:hidden;cursor:pointer}
+.col-card img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;display:block;transition:transform .9s var(--ease),filter .9s;filter:brightness(.88)}
+.col-card:hover img{transform:scale(1.07);filter:brightness(.72)}
+.col-info{position:absolute;bottom:0;left:0;right:0;padding:26px 22px;background:linear-gradient(to top,rgba(0,0,0,.72),transparent);color:#fff;transform:translateY(6px);transition:transform .5s var(--ease)}
+.col-card:hover .col-info{transform:translateY(0)}
+.col-info .eyebrow{color:var(--gold2);font-size:.62rem;margin-bottom:4px}
+.col-info h3{font-size:1.3rem;font-style:italic;color:#fff;margin-bottom:8px}
+.col-info a{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:2px;transition:all .3s}
+.col-card:hover .col-info a{color:var(--gold2);border-color:var(--gold2)}
+
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);border-left:1px solid var(--bdr);border-top:1px solid var(--bdr)}
+.stat{padding:52px 24px;text-align:center;border-right:1px solid var(--bdr);border-bottom:1px solid var(--bdr);background:var(--cream)}
+.stat-n{font-family:var(--serif);font-size:3.8rem;font-style:italic;color:var(--char);display:block;line-height:1;margin-bottom:8px}
+.stat-n em{color:var(--gold);font-style:italic}
+.stat-l{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--char3)}
+
+.ed-split{display:grid;grid-template-columns:1fr 1fr;min-height:600px}
+.ed-img{overflow:hidden}
+.ed-img img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .9s var(--ease)}
+.ed-img:hover img{transform:scale(1.04)}
+.ed-txt{background:var(--cream);display:flex;align-items:center;padding:80px 68px}
+.ed-inner{max-width:460px}
+.ed-inner h2{margin-bottom:16px}
+.ed-bq{border-left:2px solid var(--gold);padding-left:20px;margin:24px 0;font-family:var(--serif);font-size:1.12rem;font-style:italic;color:var(--char);line-height:1.65}
+.ed-inner p{margin-bottom:30px;line-height:1.95}
+
+.stl-sec{background:var(--parch);padding:96px 0}
+.stl-grid{display:grid;grid-template-columns:1fr 1fr;gap:68px;align-items:center}
+.stl-wrap{position:relative;overflow:hidden;border:8px solid var(--cream2)}
+.stl-wrap img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:center top;display:block}
+.pin{position:absolute;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:var(--gold);cursor:pointer;transition:all .3s;z-index:3;font-family:var(--sans)}
+.pin::after{content:'';position:absolute;width:46px;height:46px;border:1px solid rgba(180,154,106,.35);border-radius:50%;animation:pr 2.2s ease-in-out infinite}
+@keyframes pr{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.38);opacity:0}}
+.pin:hover,.pin.on{background:var(--gold);color:#fff}
+.stl-items{display:flex;flex-direction:column;gap:14px}
+.stl-item{display:grid;grid-template-columns:38px 1fr auto;gap:14px;align-items:center;padding:16px;border:1px solid var(--bdr);cursor:pointer;transition:all .3s}
+.stl-item:hover,.stl-item.on{border-color:var(--gold);background:rgba(180,154,106,.05)}
+.stl-n{font-family:var(--serif);font-size:1.5rem;font-style:italic;color:var(--gold)}
+.stl-i h4{font-size:.9rem;margin-bottom:3px;font-family:var(--serif)}
+.stl-i p{font-size:.78rem;color:var(--char3);margin:0}
+.stl-p{font-family:var(--serif);font-size:1.05rem;color:var(--char);white-space:nowrap}
+
+.mood{position:relative;height:540px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.mood-bg{position:absolute;inset:-80px;background-size:cover;background-position:center;filter:brightness(.42)}
+.mood-ct{position:relative;z-index:2;padding:0 24px;color:#fff}
+.mood-ct h2{color:#fff;font-style:italic;font-size:clamp(2.4rem,5vw,4.5rem);margin-bottom:14px}
+.mood-ct p{color:rgba(255,255,255,.58);max-width:520px;margin:0 auto 34px;font-size:1rem;line-height:1.9}
+
+.thread-sec{background:var(--cream2)}
+.thread-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.tc-card{background:#fff;overflow:hidden;cursor:pointer;transition:box-shadow .5s,transform .5s}
+.tc-card:hover{box-shadow:0 12px 60px rgba(0,0,0,.13);transform:translateY(-6px)}
+.tc-img{overflow:hidden;aspect-ratio:16/10}
+.tc-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.tc-card:hover .tc-img img{transform:scale(1.07)}
+.tc-body{padding:26px}
+.tc-body .eyebrow{margin-bottom:8px}
+.tc-body h3{font-size:1.22rem;margin-bottom:8px;line-height:1.3}
+.tc-body p{font-size:.84rem;line-height:1.85}
+.tc-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;transition:gap .3s}
+.tc-card:hover .tc-link{gap:14px}
+
+.nl-sec{background:var(--char);padding:88px 0;text-align:center}
+.nl-sec h2{color:#fff;font-style:italic;margin-bottom:10px}
+.nl-sec .eyebrow{color:var(--gold2)}
+.nl-sec p{color:rgba(255,255,255,.48);max-width:400px;margin:0 auto 34px}
+.nl-form{display:flex;max-width:500px;margin:0 auto}
+.nl-form input{flex:1;padding:15px 22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;font-family:var(--sans);font-size:.88rem;outline:none;transition:border-color .3s}
+.nl-form input::placeholder{color:rgba(255,255,255,.28)}
+.nl-form input:focus{border-color:var(--gold)}
+.nl-form button{padding:15px 30px;background:var(--gold);border:none;color:#fff;font-family:var(--sans);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;font-weight:600;transition:background .3s;white-space:nowrap}
+.nl-form button:hover{background:var(--gold3)}
+
+@media(max-width:1080px){.col-grid{grid-template-columns:1fr 1fr}.thread-grid{grid-template-columns:1fr 1fr}.stats-row{grid-template-columns:1fr 1fr}.ed-txt{padding:60px 40px}}
+@media(max-width:768px){.ed-split{grid-template-columns:1fr}.ed-img{height:65vw}.stl-grid{grid-template-columns:1fr}.thread-grid{grid-template-columns:1fr}.nl-form{flex-direction:column}.nl-form button{width:100%}.mood{height:420px}}
+@media(max-width:560px){.col-grid{grid-template-columns:1fr}.stats-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header id="hdr" role="banner">
+  <div class="hdr-inner">
+    <a href="index.html" class="logo" aria-label="Aura Archive Home">
+      <span class="logo-ring"><i class="fa-solid fa-gem" aria-hidden="true"></i></span>Aura <em>Archive</em>
+    </a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="index.html"    class="nl">Home</a>
+      <a href="about.html"    class="nl">About</a>
+      <a href="gallery.html"  class="nl">Gallery</a>
+      <a href="services.html" class="nl">Collections</a>
+      <a href="staff.html"    class="nl">Artisans</a>
+      <a href="menu.html"     class="nl">The Thread</a>
+      <a href="contact.html"  class="nl">Contact</a>
+    </nav>
+    <div class="nav-acts">
+      <button class="ni" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+      <button class="ni" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></button>
+      <button class="ni" aria-label="Bag" style="position:relative"><i class="fa-solid fa-bag-shopping"></i><span class="bagc">2</span></button>
+    </div>
+    <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<nav class="mob" aria-label="Mobile navigation">
+  <button class="mob-x" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+  <a href="index.html"    class="ml">Home</a>
+  <a href="about.html"    class="ml">About</a>
+  <a href="gallery.html"  class="ml">Gallery</a>
+  <a href="services.html" class="ml">Collections</a>
+  <a href="staff.html"    class="ml">Artisans</a>
+  <a href="menu.html"     class="ml">The Thread</a>
+  <a href="contact.html"  class="ml">Contact</a>
+  <a href="schedule.html" class="ml">Book a Visit</a>
+</nav>
+
+<main>
+
+<section class="hero" aria-label="Hero — Autumn Winter 2026 Collection">
+  <div class="hero-bg" style="background-image:url('images/hero.jpg')" role="img" aria-label="Model in ivory silk coat, Aura Archive Autumn Winter 2026 collection"></div>
+  <div class="hero-ov" aria-hidden="true"></div>
+  <div class="hero-ct">
+    <span class="eyebrow">Autumn / Winter 2026 — Runway Collection</span>
+    <h1>The Art of<br>Slow Beauty</h1>
+    <p>Garments conceived with love, crafted by hand, worn across generations.</p>
+    <div class="hero-btns">
+      <a href="services.html" class="btn btn-wh">Explore Collection</a>
+      <a href="menu.html"     class="btn btn-gd">Read The Thread</a>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <i class="fa-solid fa-chevron-down"></i><span>Scroll</span>
+  </div>
+</section>
+
+<div class="mqbar" aria-hidden="true">
+  <div class="mqin">
+    <span>Permanent Collection</span><span>Artisan Spotlights</span><span>Styling Guides</span><span>Seasonal Edits</span><span>Fabric Magic</span><span>Ethically Sourced</span><span>Limited Collaborations</span><span>The Thread Magazine</span>
+    <span>Permanent Collection</span><span>Artisan Spotlights</span><span>Styling Guides</span><span>Seasonal Edits</span><span>Fabric Magic</span><span>Ethically Sourced</span><span>Limited Collaborations</span><span>The Thread Magazine</span>
+  </div>
+</div>
+
+<section class="col-sec" aria-label="Featured Collections">
+  <div class="col-hdr rv">
+    <span class="eyebrow">Curated for the Considered Wardrobe</span>
+    <h2>Explore the Collections</h2>
+    <span class="gold-rule"></span>
+  </div>
+  <div class="col-grid">
+    <article class="col-card">
+      <img src="images/collection-1.jpg" alt="Structured charcoal wool coat from the Permanent Collection against a cream studio wall" loading="lazy"/>
+      <div class="col-info"><span class="eyebrow">Always Available</span><h3>The Permanent Collection</h3><a href="services.html#permanent">Discover More <i class="fa-solid fa-arrow-right fa-xs" aria-hidden="true"></i></a></div>
+    </article>
+    <article class="col-card">
+      <img src="images/collection-2.jpg" alt="Artisan hands weaving ecru linen threads on a traditional loom in warm afternoon light" loading="lazy"/>
+      <div class="col-info"><span class="eyebrow">Meet the Makers</span><h3>Artisan Spotlights</h3><a href="staff.html">Discover More <i class="fa-solid fa-arrow-right fa-xs" aria-hidden="true"></i></a></div>
+    </article>
+    <article class="col-card">
+      <img src="images/collection-3.jpg" alt="Curated flat-lay of cream silk blouse, camel trousers, and woven leather belt for the Styling Guides" loading="lazy"/>
+      <div class="col-info"><span class="eyebrow">Expert Curation</span><h3>Styling Guides</h3><a href="services.html#styling">Discover More <i class="fa-solid fa-arrow-right fa-xs" aria-hidden="true"></i></a></div>
+    </article>
+    <article class="col-card">
+      <img src="images/collection-4.jpg" alt="Model in terracotta cashmere midi dress among autumn foliage for Seasonal Edits" loading="lazy"/>
+      <div class="col-info"><span class="eyebrow">New Season</span><h3>Seasonal Edits</h3><a href="services.html#seasonal">Discover More <i class="fa-solid fa-arrow-right fa-xs" aria-hidden="true"></i></a></div>
+    </article>
+  </div>
+</section>
+
+<section aria-label="Brand statistics">
+  <div class="stats-row">
+    <div class="stat rv"><span class="stat-n">12<em>+</em></span><span class="stat-l">Years of Craft</span></div>
+    <div class="stat rv" style="transition-delay:.1s"><span class="stat-n">84</span><span class="stat-l">Artisan Partners</span></div>
+    <div class="stat rv" style="transition-delay:.2s"><span class="stat-n">6</span><span class="stat-l">Countries of Origin</span></div>
+    <div class="stat rv" style="transition-delay:.3s"><span class="stat-n">0<em>%</em></span><span class="stat-l">Synthetic Fibres</span></div>
+  </div>
+</section>
+
+<section class="ed-split" aria-label="Editorial Feature — Fabric Deep Dive">
+  <div class="ed-img rvl">
+    <img src="images/editorial.jpg" alt="Artisan in Florence examining ivory silk on a light table, tracing the weave with fingertips" loading="lazy"/>
+  </div>
+  <div class="ed-txt rvr">
+    <div class="ed-inner">
+      <span class="eyebrow">The Thread — Feature Story</span>
+      <h2>A Thread Between Earth &amp; Hands</h2>
+      <blockquote class="ed-bq">"Every stitch carries the story of the land it came from and the hands that shaped it."</blockquote>
+      <p>In our latest Fabric Magic, we trace the journey of a single silk thread — from the mulberry farms of Piedmont to the looms of Kyoto-trained artisans now working in Melbourne's creative quarter.</p>
+      <a href="menu.html" class="btn btn-gd">Read the Full Story</a>
+    </div>
+  </div>
+</section>
+
+<section class="stl-sec" aria-label="Shop the Look">
+  <div class="wrap">
+    <div class="tc rv" style="margin-bottom:52px;text-align:center">
+      <span class="eyebrow">Interactive Editorial</span>
+      <h2>Shop the Look</h2>
+      <span class="gold-rule"></span>
+      <p style="max-width:460px;margin:0 auto">Click the numbered pins to explore each piece — its fibre, origin, and how to make it yours.</p>
+    </div>
+    <div class="stl-grid">
+      <div class="stl-wrap rvl">
+        <img src="images/stl-model.jpg" alt="Model wearing charcoal silk midi dress with draped neckline, woven leather belt, and ivory clutch in natural light" loading="lazy"/>
+        <button class="pin" style="top:26%;left:52%" onclick="pinOn(0)" aria-label="View item 1: Charcoal silk midi dress">1</button>
+        <button class="pin" style="top:56%;left:43%" onclick="pinOn(1)" aria-label="View item 2: Hand-woven leather belt">2</button>
+        <button class="pin" style="top:70%;left:66%" onclick="pinOn(2)" aria-label="View item 3: Ivory croc-embossed clutch">3</button>
+      </div>
+      <div class="rvr">
+        <div class="stl-items" id="sitems">
+          <div class="stl-item on" id="si0" onclick="pinOn(0)"><span class="stl-n">1</span><div class="stl-i"><h4>Charcoal Silk Midi Dress</h4><p>Draped neckline · Mulberry silk · Made in Italy</p></div><span class="stl-p">$1,890</span></div>
+          <div class="stl-item" id="si1" onclick="pinOn(1)"><span class="stl-n">2</span><div class="stl-i"><h4>Hand-Woven Leather Belt</h4><p>Cognac vegetable-tan · Artisan-plaited</p></div><span class="stl-p">$300</span></div>
+          <div class="stl-item" id="si2" onclick="pinOn(2)"><span class="stl-n">3</span><div class="stl-i"><h4>Ivory Croc-Embossed Clutch</h4><p>Structured frame · Limited edition of 40</p></div><span class="stl-p">$400</span></div>
+        </div>
+        <div style="margin-top:26px"><a href="gallery.html" class="btn btn-gd">View Full Lookbook</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mood" aria-label="Brand Philosophy">
+  <div class="mood-bg" style="background-image:url('images/moodboard.jpg')" role="img" aria-label="Slow-fashion atelier interior with draped ivory fabrics"></div>
+  <div class="mood-ct rv">
+    <span class="eyebrow">Our Philosophy</span>
+    <h2>Quiet Luxury,<br>Loud Values</h2>
+    <p>The most powerful statement a garment can make is silence — a perfect stitch, an honest fibre, a conscience clear of compromise.</p>
+    <a href="about.html" class="btn btn-wh">Our Story</a>
+  </div>
+</section>
+
+<section class="thread-sec sec" aria-label="The Thread Magazine">
+  <div class="wrap">
+    <div class="tc rv" style="margin-bottom:52px">
+      <span class="eyebrow">Digital Editorial</span>
+      <h2>The Thread</h2>
+      <span class="gold-rule"></span>
+      <p style="max-width:460px;margin:0 auto">Stories of artisans, fibres, and the slow, deliberate choices behind every piece we carry.</p>
+    </div>
+    <div class="thread-grid">
+      <article class="tc-card rv">
+        <div class="tc-img"><img src="images/thread-1.jpg" alt="Close-up of ecru linen threads being woven on a traditional floor loom in a Florentine workshop" loading="lazy"/></div>
+        <div class="tc-body"><span class="eyebrow">Fabric Magic</span><h3>The Linen Chronicles</h3><p>From Nepalese paddy field to Cashmere loom — how linen becomes the most honest fabric in fashion.</p><a href="menu.html" class="tc-link">Read More <i class="fa-solid fa-arrow-right fa-xs" aria-hidden="true"></i></a></div>
+      </article>
+      <article class="tc-card rv" style="transition-delay:.12s">
+        <div class="tc-img"><img src="images/thread-2.jpg" alt="Portrait of master pattern-cutter Yuki Tanaka in her Melbourne atelier surrounded by fabric swatches" loading="lazy"/></div>
+        <div class="tc-body"><span class="eyebrow">Artisan Spotlight</span><h3>Yuki Tanaka: The Quiet Architect</h3><p>Pattern-cutting as poetry — Yuki's approach to garments that outlast every trend.</p><a href="menu.html" class="tc-link">Read More <i class="fa-solid fa-arrow-right fa-xs" aria-hidden="true"></i></a></div>
+      </article>
+      <article class="tc-card rv" style="transition-delay:.24s">
+        <div class="tc-img"><img src="images/thread-3.jpg" alt="Overhead flat-lay of a charcoal cashmere overcoat with ivory silk scarf and caramel leather gloves" loading="lazy"/></div>
+        <div class="tc-body"><span class="eyebrow">Styling Guide</span><h3>One Coat, Twelve Months</h3><p>How to build a year-round wardrobe around a single, impeccably-made overcoat.</p><a href="menu.html" class="tc-link">Read More <i class="fa-solid fa-arrow-right fa-xs" aria-hidden="true"></i></a></div>
+      </article>
+    </div>
+    <div class="tc" style="margin-top:46px"><a href="menu.html" class="btn btn-dk">Explore All Stories</a></div>
+  </div>
+</section>
+
+<section class="nl-sec" aria-label="Newsletter">
+  <div class="wrap">
+    <span class="eyebrow">Stay Connected</span>
+    <h2>The Edit — Weekly</h2>
+    <p>New arrivals, artisan stories, and private event invitations.</p>
+    <form class="nl-form" id="nlf" novalidate>
+      <input type="email" placeholder="Your email address" aria-label="Email for newsletter" required/>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer role="contentinfo">
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <div class="flogo"><span class="logo-ring" style="color:#fff"><i class="fa-solid fa-gem fa-xs" aria-hidden="true"></i></span>Aura <em>Archive</em></div>
+        <p class="fabout">Slow fashion for the considered wardrobe. Ethically sourced, thoughtfully made, endlessly worn.</p>
+        <div class="socials" aria-label="Social media">
+          <a href="#" class="sb" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="sb" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="sb" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="#" class="sb" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="sb" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" class="sb" aria-label="Google +"><i class="fa-brands fa-google"></i></a>
+        </div>
+      </div>
+      <div><p class="ftitle">Collections</p><ul class="flinks"><li><a href="services.html">Permanent Collection</a></li><li><a href="services.html">Seasonal Edits</a></li><li><a href="services.html">Styling Guides</a></li><li><a href="gallery.html">Lookbook</a></li><li><a href="jobs.html">Collaborations</a></li></ul></div>
+      <div><p class="ftitle">The Thread</p><ul class="flinks"><li><a href="menu.html">Latest Stories</a></li><li><a href="staff.html">Artisan Spotlights</a></li><li><a href="menu.html">Fabric Deep Dives</a></li><li><a href="events.html">Events</a></li><li><a href="bar.html">Archive</a></li></ul></div>
+      <div><p class="ftitle">Studio</p><ul class="flinks"><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li><li><a href="schedule.html">Book a Visit</a></li><li><a href="jobs.html">Careers</a></li><li><a href="reference.html">References</a></li></ul></div>
+    </div>
+    <div class="fbot">
+      <p class="fcopy">&copy; 2026 Aura Archive Pty Ltd. All rights reserved.</p>
+      <div class="fleg"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Accessibility</a></div>
+    </div>
+  </div>
+  <div class="w3cbadge"><a href="https://validator.w3.org/check?uri=referer" target="_blank"><img src="https://www.w3.org/Icons/valid-html401" alt="Valid HTML" width="88" height="31" loading="lazy"/></a></div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+function pinOn(i){
+  document.querySelectorAll('.stl-item').forEach(function(e){e.classList.remove('on')});
+  document.querySelectorAll('.pin').forEach(function(e){e.classList.remove('on')});
+  var item=document.getElementById('si'+i);if(item)item.classList.add('on');
+  document.querySelectorAll('.pin')[i].classList.add('on');
+}
+document.getElementById('nlf').addEventListener('submit',function(e){
+  e.preventDefault();
+  var em=this.querySelector('input').value.trim();
+  if(!em||!/\S+@\S+\.\S+/.test(em)){alert('Please enter a valid email address.');return}
+  var p=window.open('','nl_ty','width=460,height=260,left=200,top=180');
+  p.document.write('<html><head><title>Thank You — Aura Archive</title><style>body{font-family:Georgia,serif;background:#F7F3ED;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center;padding:24px}h2{color:#B49A6A;margin-bottom:12px;font-size:1.5rem}p{color:#5A5A5A;font-size:.9rem;line-height:1.75}button{margin-top:20px;padding:10px 28px;background:#1C1C1C;color:#F7F3ED;border:none;cursor:pointer;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}</style></head><body><div><h2>Welcome to The Edit.</h2><p>You\'re on the list, <b>'+em+'</b>.<br>Expect curated arrivals and artisan stories.</p><button onclick="window.close()">Close</button></div></body></html>');
+  this.reset();
+});
+window.addEventListener('load',function(){
+  setTimeout(function(){alert('Welcome to Aura Archive.\n\nOur Autumn / Winter 2026 collection is now available.\nScroll to explore the latest arrivals.');},2000);
+});
+</script>
+</body>
+</html>

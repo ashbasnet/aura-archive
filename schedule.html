@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Schedule a Visit — Aura Archive | Private Studio Appointments</title>
+<meta name="description" content="Book a private styling appointment, studio tour, or fabric consultation at Aura Archive's Newport's atelier."/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="css/style.css"/>
+<style>
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--bdr)}
+.ec{padding:50px 38px;border-right:1px solid var(--bdr);cursor:pointer;transition:background .3s;border-bottom:3px solid transparent;position:relative;background:var(--cream2)}
+.ec:last-child{border-right:none}
+.ec:hover,.ec.sel{background:var(--parch);border-bottom-color:var(--gold)}
+.ec .ei{font-size:1.7rem;color:var(--gold);display:block;margin-bottom:16px}
+.ec h3{font-size:1.12rem;margin-bottom:10px}
+.ec p{font-size:.83rem;line-height:1.85;margin-bottom:12px}
+.ec-dur{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.ec-badge{display:none;position:absolute;top:16px;right:18px;background:var(--gold);color:#fff;font-size:.6rem;padding:4px 10px;letter-spacing:.14em;text-transform:uppercase}
+.ec.sel .ec-badge{display:block}
+.bk-wrap{display:grid;grid-template-columns:1fr 1.7fr;gap:68px;align-items:start}
+.bs h3{font-family:var(--serif);font-size:1.5rem;margin-bottom:14px}
+.bs p{font-size:.88rem;line-height:1.9;margin-bottom:22px}
+.bi{display:flex;flex-direction:column}
+.bi li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--bdr);font-size:.84rem;color:var(--char3)}
+.bi li:last-child{border:none}
+.bi li i{color:var(--gold);margin-top:3px;flex-shrink:0}
+.bnote{margin-top:26px;padding:18px 20px;border:1px solid rgba(180,154,106,.28);background:rgba(180,154,106,.04)}
+.bnote p{font-size:.82rem;line-height:1.8}
+.bnote strong{color:var(--char)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.strip div{overflow:hidden}
+.strip img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .7s var(--ease)}
+.strip div:hover img{transform:scale(1.06)}
+.tg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.ts{padding:10px 6px;border:1px solid var(--bdr);background:#fff;text-align:center;font-size:.78rem;cursor:pointer;transition:all .3s;color:var(--char);font-family:var(--sans);border-radius:0}
+.ts:hover{border-color:var(--gold);color:var(--gold)}
+.ts.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.ts.na{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.bsuc{display:none;text-align:center;padding:64px 28px}
+.bsuc i{font-size:2.8rem;color:var(--gold);display:block;margin-bottom:16px}
+.bsuc h2{margin-bottom:12px}
+.bsuc p{max-width:420px;margin:0 auto 26px}
+.ws-sec{background:var(--char2);padding:88px 0}
+.ws-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.wc{overflow:hidden;border:1px solid rgba(255,255,255,.07);transition:border-color .3s}
+.wc:hover{border-color:var(--gold)}
+.wc-img{overflow:hidden;aspect-ratio:16/9}
+.wc-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.wc:hover .wc-img img{transform:scale(1.07)}
+.wc-body{padding:28px}
+.wc-body .eyebrow{color:var(--gold2)}
+.wc-body h3{color:#fff;margin:7px 0 9px}
+.wc-body p{color:rgba(255,255,255,.48);font-size:.83rem;line-height:1.85;margin-bottom:18px}
+.wm{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.wm span{font-size:.72rem;color:rgba(255,255,255,.32);letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:5px}
+.wm span i{color:var(--gold)}
+.frow2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:1024px){.bk-wrap{grid-template-columns:1fr;gap:44px}.exp-grid{grid-template-columns:1fr}.ec{border-right:none;border-bottom:1px solid var(--bdr)}.ws-grid{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){.tg{grid-template-columns:repeat(3,1fr)}.frow2{grid-template-columns:1fr}}
+@media(max-width:480px){.tg{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header id="hdr" role="banner">
+  <div class="hdr-inner">
+    <a href="index.html" class="logo"><span class="logo-ring"><i class="fa-solid fa-gem" aria-hidden="true"></i></span>Aura <em>Archive</em></a>
+    <nav class="nav" aria-label="Primary"><a href="index.html" class="nl">Home</a><a href="about.html" class="nl">About</a><a href="gallery.html" class="nl">Gallery</a><a href="services.html" class="nl">Collections</a><a href="staff.html" class="nl">Artisans</a><a href="menu.html" class="nl">The Thread</a><a href="contact.html" class="nl act">Contact</a></nav>
+    <div class="nav-acts"><button class="ni" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button><button class="ni" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></button><button class="ni" aria-label="Bag"><i class="fa-solid fa-bag-shopping"></i></button></div>
+    <button class="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mob"><button class="mob-x" aria-label="Close"><i class="fa-solid fa-xmark"></i></button><a href="index.html" class="ml">Home</a><a href="about.html" class="ml">About</a><a href="gallery.html" class="ml">Gallery</a><a href="services.html" class="ml">Collections</a><a href="staff.html" class="ml">Artisans</a><a href="menu.html" class="ml">The Thread</a><a href="contact.html" class="ml">Contact</a></nav>
+
+<main>
+<!-- HERO -->
+<section class="pg-hero" aria-label="Schedule a Visit">
+  <div class="pg-hero-bg" style="background-image:url('images/schedule-hero.jpg')" role="img" aria-label="Artisan hands sorting fabric swatches on a light wooden table in the Aura Archive studio"></div>
+  <div class="wrap"><span class="eyebrow">Private Studio Experiences</span><h1>Schedule a Visit</h1><p>All visits are by appointment — intimate, unhurried, centred entirely on you.</p></div>
+</section>
+
+<!-- EXPERIENCE TYPES -->
+<section aria-label="Choose your experience">
+  <div class="exp-grid" id="exp-grid">
+    <div class="ec" onclick="selExp('styling')" id="ec-styling"><i class="fa-solid fa-shirt ei" aria-hidden="true"></i><h3>Private Styling Session</h3><p>A personal appointment with one of our in-house stylists. We curate a rail of pieces based on your lifestyle, wardrobe needs, and aesthetic preferences — shared ahead of your visit.</p><span class="ec-dur"><i class="fa-regular fa-clock" aria-hidden="true"></i> 90 minutes</span><span class="ec-badge"><i class="fa-solid fa-check" aria-hidden="true"></i> Selected</span></div>
+    <div class="ec" onclick="selExp('tour')" id="ec-tour"><i class="fa-solid fa-store ei" aria-hidden="true"></i><h3>Studio Tour</h3><p>A guided walk through the archive. Discover how garments are sourced and stored, handle fabrics, and see how we care for pieces across their entire lifecycle.</p><span class="ec-dur"><i class="fa-regular fa-clock" aria-hidden="true"></i> 45 minutes</span><span class="ec-badge"><i class="fa-solid fa-check" aria-hidden="true"></i> Selected</span></div>
+    <div class="ec" onclick="selExp('fabric')" id="ec-fabric"><i class="fa-solid fa-scissors ei" aria-hidden="true"></i><h3>Fabric Consultation</h3><p>For clients interested in commissioning a custom piece. Select fibres from our library and begin the conversation about a garment made entirely for you.</p><span class="ec-dur"><i class="fa-regular fa-clock" aria-hidden="true"></i> 60 minutes</span><span class="ec-badge"><i class="fa-solid fa-check" aria-hidden="true"></i> Selected</span></div>
+  </div>
+</section>
+
+<!-- STUDIO PHOTO STRIP -->
+<div class="strip" aria-hidden="true">
+  <div><img src="images/studio-1.jpg" alt="Garments on a brass rail in the Aura Archive studio" loading="lazy"/></div>
+  <div><img src="images/studio-2.jpg" alt="Folded cream and ivory knitwear on an open wooden shelf" loading="lazy"/></div>
+  <div><img src="images/studio-3.jpg" alt="Styling flat-lay of a camel linen coat and tan leather accessories on linen cloth" loading="lazy"/></div>
+</div>
+
+<!-- BOOKING FORM -->
+<section class="sec" id="visit" style="background:var(--parch)" aria-label="Book an appointment">
+  <div class="wrap">
+    <div class="tc rv" style="margin-bottom:52px"><span class="eyebrow">Reserve Your Place</span><h2>Book an Appointment</h2><span class="gold-rule"></span><p style="max-width:440px;margin:0 auto">Confirmed within 24 hours. We'll send directions and a pre-visit questionnaire.</p></div>
+    <div class="bk-wrap">
+      <div class="bs rv">
+        <span class="eyebrow">What to Expect</span>
+        <h3>Your Visit Includes</h3>
+        <p>Every appointment is prepared individually. We take time to understand you before you arrive so every minute in the studio feels purposeful.</p>
+        <ul class="bi">
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i>Pre-visit style questionnaire by email</li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i>Dedicated host for the full duration</li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i>Refreshments on arrival</li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i>Full access to the archive and lookbook</li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i>No obligation to purchase</li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i>Stylist follow-up notes within 48 hours</li>
+        </ul>
+        <div class="bnote"><p><strong>Cancellation Policy:</strong> We ask for 48 hours' notice to reschedule, allowing us to offer your slot to another guest on our waitlist.</p></div>
+      </div>
+      <div class="rv" style="transition-delay:.12s">
+        <form id="sf" novalidate>
+          <div class="fg" id="sfg-exp"><label class="flabel" for="sf-exp">Experience Type <span style="color:#c0392b">*</span></label><select class="fc" id="sf-exp" name="exp" required><option value="" disabled selected>Select an experience…</option><option value="styling">Private Styling Session (90 min)</option><option value="tour">Studio Tour (45 min)</option><option value="fabric">Fabric Consultation (60 min)</option></select><span class="ferr">Please select an experience.</span></div>
+          <div class="frow2">
+            <div class="fg" id="sfg-fn"><label class="flabel" for="sf-fn">First Name <span style="color:#c0392b">*</span></label><input class="fc" type="text" id="sf-fn" placeholder="Ashima" required autocomplete="given-name"/><span class="ferr">Required.</span></div>
+            <div class="fg" id="sfg-ln"><label class="flabel" for="sf-ln">Last Name <span style="color:#c0392b">*</span></label><input class="fc" type="text" id="sf-ln" placeholder="Sirohi" required autocomplete="family-name"/><span class="ferr">Required.</span></div>
+          </div>
+          <div class="frow2">
+            <div class="fg" id="sfg-em"><label class="flabel" for="sf-em">Email <span style="color:#c0392b">*</span></label><input class="fc" type="email" id="sf-em" placeholder="you@example.com" required autocomplete="email"/><span class="ferr">Valid email required.</span></div>
+            <div class="fg" id="sfg-ph"><label class="flabel" for="sf-ph">Phone <span style="color:#c0392b">*</span></label><input class="fc" type="tel" id="sf-ph" placeholder="+61 4xx xxx xxx" required autocomplete="tel"/><span class="ferr">Required.</span></div>
+          </div>
+          <div class="fg" id="sfg-dt"><label class="flabel" for="sf-dt">Preferred Date <span style="color:#c0392b">*</span></label><input class="fc" type="date" id="sf-dt" required/><span class="ferr">Please select a date.</span></div>
+          <div class="fg">
+            <label class="flabel">Preferred Time <span style="color:#c0392b">*</span></label>
+            <div class="tg" role="group" aria-label="Select a time slot">
+              <button type="button" class="ts" onclick="selT(this,'10:00 AM')">10:00 AM</button>
+              <button type="button" class="ts na" disabled>11:00 AM</button>
+              <button type="button" class="ts" onclick="selT(this,'11:30 AM')">11:30 AM</button>
+              <button type="button" class="ts" onclick="selT(this,'12:00 PM')">12:00 PM</button>
+              <button type="button" class="ts na" disabled>1:00 PM</button>
+              <button type="button" class="ts" onclick="selT(this,'2:00 PM')">2:00 PM</button>
+              <button type="button" class="ts" onclick="selT(this,'3:00 PM')">3:00 PM</button>
+              <button type="button" class="ts na" disabled>4:00 PM</button>
+            </div>
+            <input type="hidden" id="sf-time"/>
+            <span id="terr" style="display:none;font-size:.74rem;color:#c0392b;margin-top:5px;display:block">Please select a time slot.</span>
+          </div>
+          <div class="fg"><label class="flabel" for="sf-guests">Number of Guests</label><select class="fc" id="sf-guests"><option>Just me (1)</option><option>2 guests</option><option>3 guests</option><option>4 guests (max)</option></select></div>
+          <div class="fg"><label class="flabel" for="sf-notes">Anything We Should Know? (optional)</label><textarea class="fc" id="sf-notes" placeholder="Tell us about your style, upcoming occasions, or anything that helps us prepare…"></textarea></div>
+          <div class="fg"><label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer"><input type="checkbox" id="sf-agree" required style="margin-top:3px;accent-color:var(--gold)"/><span style="font-size:.82rem;color:var(--char3);line-height:1.65">I understand that 48 hours' cancellation notice is required. <span style="color:#c0392b">*</span></span></label></div>
+          <button type="submit" class="btn btn-fl" style="width:100%"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i>&ensp;Confirm Booking Request</button>
+        </form>
+        <div class="bsuc" id="bsuc">
+          <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+          <h2>Appointment Requested</h2>
+          <p>We'll confirm your visit within 24 hours and send a style questionnaire to prepare for your arrival.</p>
+          <a href="index.html" class="btn btn-gd">Return Home</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKSHOPS -->
+<section class="ws-sec" aria-label="Upcoming Workshops">
+  <div class="wrap">
+    <div class="tc rv" style="margin-bottom:48px"><span class="eyebrow" style="color:var(--gold2)">Open to the Public</span><h2 style="color:#fff">Upcoming Workshops</h2><span class="gold-rule"></span><p style="color:rgba(255,255,255,.42);max-width:440px;margin:0 auto">Intimate craft workshops with our resident artisans — open to all.</p></div>
+    <div class="ws-grid">
+      <div class="wc rv">
+        <div class="wc-img"><img src="images/workshop-1.jpg" alt="Workshop participant dipping cream linen into a pot of natural turmeric dye in warm afternoon light" loading="lazy"/></div>
+        <div class="wc-body"><span class="eyebrow">Workshop</span><h3>Introduction to Natural Dyeing</h3><div class="wm"><span><i class="fa-regular fa-calendar"></i>Sat 14 June 2026</span><span><i class="fa-regular fa-clock"></i>10am – 1pm</span><span><i class="fa-solid fa-users"></i>8 places</span></div><p>Learn to create colour from turmeric, weld, and walnut shells with textile artist Binod Basnet. Each participant dyes their own linen swatch to take home.</p><a href="events.html" class="btn btn-gd" style="font-size:.68rem;padding:12px 26px">Reserve a Place</a></div>
+      </div>
+      <div class="wc rv" style="transition-delay:.14s">
+        <div class="wc-img"><img src="images/workshop-2.jpg" alt="Master tailor Bruno Carvalho demonstrating hand-stitching technique with cream thread on an ivory linen garment" loading="lazy"/></div>
+        <div class="wc-body"><span class="eyebrow">Workshop</span><h3>The Art of Hand-Stitching</h3><div class="wm"><span><i class="fa-regular fa-calendar"></i>Sat 5 July 2026</span><span><i class="fa-regular fa-clock"></i>2pm – 5pm</span><span><i class="fa-solid fa-users"></i>6 places</span></div><p>Master tailor Beena Sirohi teaches the foundational stitches of couture finishing on a small project you'll complete in session.</p><a href="events.html" class="btn btn-gd" style="font-size:.68rem;padding:12px 26px">Reserve a Place</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer role="contentinfo">
+  <div class="wrap">
+    <div class="ft">
+      <div><div class="flogo"><span class="logo-ring" style="color:#fff"><i class="fa-solid fa-gem fa-xs"></i></span>Aura <em>Archive</em></div><p class="fabout">Slow fashion for the considered wardrobe. Ethically sourced, thoughtfully made, endlessly worn.</p><div class="socials" aria-label="Social media"><a href="#" class="sb" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="#" class="sb" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="#" class="sb" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a><a href="#" class="sb" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a><a href="#" class="sb" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a><a href="#" class="sb" aria-label="Google +"><i class="fa-brands fa-google"></i></a></div></div>
+      <div><p class="ftitle">Collections</p><ul class="flinks"><li><a href="services.html">Permanent Collection</a></li><li><a href="services.html">Seasonal Edits</a></li><li><a href="gallery.html">Lookbook</a></li></ul></div>
+      <div><p class="ftitle">The Thread</p><ul class="flinks"><li><a href="menu.html">Latest Stories</a></li><li><a href="staff.html">Artisan Spotlights</a></li><li><a href="events.html">Events</a></li></ul></div>
+      <div><p class="ftitle">Studio</p><ul class="flinks"><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li><li><a href="schedule.html">Book a Visit</a></li><li><a href="reference.html">References</a></li></ul></div>
+    </div>
+    <div class="fbot"><p class="fcopy">&copy; 2026 Aura Archive Pty Ltd. All rights reserved.</p><div class="fleg"><a href="#">Privacy</a><a href="#">Terms</a></div></div>
+  </div>
+  <div class="w3cbadge"><a href="https://validator.w3.org/check?uri=referer" target="_blank"><img src="https://www.w3.org/Icons/valid-html401" alt="Valid HTML" width="88" height="31" loading="lazy"/></a></div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+(function(){var d=document.getElementById('sf-dt');if(!d)return;var t=new Date();t.setDate(t.getDate()+1);d.min=t.toISOString().split('T')[0]})();
+function selExp(type){document.querySelectorAll('.ec').forEach(function(c){c.classList.remove('sel')});var c=document.getElementById('ec-'+type);if(c)c.classList.add('sel');var s=document.getElementById('sf-exp');if(s)s.value=type}
+function selT(btn,t){document.querySelectorAll('.ts').forEach(function(b){b.classList.remove('on')});btn.classList.add('on');document.getElementById('sf-time').value=t;document.getElementById('terr').style.display='none'}
+document.getElementById('sf').addEventListener('submit',function(e){
+  e.preventDefault();var ok=true;
+  function chk(id,fn){var g=document.getElementById('sfg-'+id),f=document.getElementById('sf-'+id);if(!g||!f)return;if(!fn(f.value)){g.classList.add('inv');ok=false}else g.classList.remove('inv')}
+  chk('exp',function(v){return v!==''});
+  chk('fn',function(v){return v.trim().length>0});
+  chk('ln',function(v){return v.trim().length>0});
+  chk('em',function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())});
+  chk('ph',function(v){return v.trim().length>5});
+  chk('dt',function(v){return v!==''});
+  var tv=document.getElementById('sf-time').value;
+  if(!tv){document.getElementById('terr').style.display='block';ok=false}
+  if(!document.getElementById('sf-agree').checked){alert('Please confirm the cancellation policy to continue.');return}
+  if(!ok)return;
+  document.getElementById('sf').style.display='none';document.getElementById('bsuc').style.display='block';
+  var nm=document.getElementById('sf-fn').value,dt=document.getElementById('sf-dt').value;
+  var p=window.open('','bk_ok','width=520,height=300,left=180,top=140');
+  p.document.write('<html><head><title>Booking Confirmed</title><style>body{font-family:Georgia,serif;background:#F7F3ED;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center;padding:24px}h2{color:#B49A6A;margin-bottom:12px;font-size:1.5rem}p{color:#5A5A5A;font-size:.88rem;line-height:1.75}.m{color:#9A9A9A;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;margin-top:12px}button{margin-top:22px;padding:10px 28px;background:#1C1C1C;color:#F7F3ED;border:none;cursor:pointer;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}</style></head><body><div><h2>Booking Received</h2><p>Thank you, <b>'+nm+'</b>. We\'ll confirm your appointment within 24 hours.</p><p class="m">'+dt+' &nbsp;·&nbsp; '+tv+'</p><button onclick="window.close()">Close</button></div></body></html>');
+});
+document.querySelectorAll('.fc').forEach(function(el){el.addEventListener('change',function(){var fg=el.closest('.fg');if(fg)fg.classList.remove('inv')})});
+</script>
+</body>
+</html>

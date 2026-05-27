@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>About Us — Aura Archive | Our Story, Values &amp; Team</title>
+<meta name="description" content="The story behind Aura Archive — founded Melbourne 2022, built on slow fashion, ethical sourcing and artisan partnerships."/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="css/style.css"/>
+<style>
+.miss{display:grid;grid-template-columns:1fr 1fr;min-height:580px}
+.miss-img{overflow:hidden}
+.miss-img img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .9s var(--ease)}
+.miss-img:hover img{transform:scale(1.04)}
+.miss-txt{background:var(--char);display:flex;align-items:center;padding:80px 68px}
+.miss-inner{max-width:460px}
+.miss-inner h2{color:#fff;font-style:italic;margin-bottom:16px}
+.miss-inner p{color:rgba(255,255,255,.56);line-height:1.95;margin-bottom:24px}
+.miss-inner .eyebrow{color:var(--gold2)}
+.srow{display:grid;grid-template-columns:repeat(4,1fr);border-left:1px solid var(--bdr);border-top:1px solid var(--bdr)}
+.scell{padding:52px 20px;text-align:center;border-right:1px solid var(--bdr);border-bottom:1px solid var(--bdr);background:var(--cream2)}
+.sn{font-family:var(--serif);font-size:3.6rem;font-style:italic;color:var(--char);display:block;line-height:1;margin-bottom:8px}
+.sn em{color:var(--gold);font-style:italic}
+.sl{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--char3)}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);border-left:1px solid var(--bdr);border-top:1px solid var(--bdr)}
+.vc{padding:48px 36px;border-right:1px solid var(--bdr);border-bottom:1px solid var(--bdr);background:var(--parch);transition:background .3s}
+.vc:hover{background:var(--cream2)}
+.vc-icon{font-size:1.7rem;color:var(--gold);margin-bottom:18px;display:block}
+.vc h3{font-size:1.1rem;margin-bottom:10px}
+.vc p{font-size:.84rem;line-height:1.9}
+.tl-sec{background:var(--cream);padding:96px 0}
+.tl{max-width:780px;margin:0 auto;position:relative;padding:0 24px}
+.tl::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--bdr);transform:translateX(-50%)}
+.tli{display:grid;grid-template-columns:1fr 60px 1fr;align-items:start;margin-bottom:52px;gap:0 14px}
+.tli:nth-child(odd) .tlt{grid-column:1;text-align:right}
+.tli:nth-child(odd) .tld{grid-column:2}
+.tli:nth-child(odd) .tlb{grid-column:3}
+.tli:nth-child(even) .tlb{grid-column:1}
+.tli:nth-child(even) .tld{grid-column:2}
+.tli:nth-child(even) .tlt{grid-column:3}
+.tld{display:flex;align-items:flex-start;justify-content:center;padding-top:8px}
+.tld-dot{width:14px;height:14px;border-radius:50%;background:var(--gold);border:3px solid var(--cream);box-shadow:0 0 0 2px var(--gold);flex-shrink:0}
+.tly{font-family:var(--serif);font-size:2.2rem;font-style:italic;color:var(--gold);display:block;line-height:1;margin-bottom:8px}
+.tlt h4{font-family:var(--serif);font-size:1.1rem;margin-bottom:6px}
+.tlt p{font-size:.83rem;line-height:1.85}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:38px}
+.t-card{transition:transform .5s}
+.t-card:hover{transform:translateY(-5px)}
+.t-photo{aspect-ratio:3/4;overflow:hidden;margin-bottom:18px}
+.t-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .8s var(--ease)}
+.t-card:hover .t-photo img{transform:scale(1.05)}
+.t-card .eyebrow{font-size:.64rem;margin-bottom:6px}
+.t-card h3{font-size:1.3rem;margin-bottom:8px}
+.t-card p{font-size:.83rem;line-height:1.85}
+.press{display:flex;justify-content:center;align-items:center;gap:54px;flex-wrap:wrap;padding:52px 0}
+.pname{font-family:var(--serif);font-size:1.5rem;font-style:italic;color:rgba(28,28,28,.2);letter-spacing:.05em;transition:color .3s;cursor:default}
+.pname:hover{color:var(--gold)}
+@media(max-width:1024px){.miss{grid-template-columns:1fr}.miss-img{height:55vw}.srow{grid-template-columns:1fr 1fr}.vals{grid-template-columns:1fr 1fr}.team-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){.tl::before{left:28px}.tli{grid-template-columns:28px 1fr !important}.tli .tlt{grid-column:2 !important;text-align:left !important}.tli .tld{grid-column:1 !important}.tlb{display:none}.miss-txt{padding:52px 28px}.srow{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.vals{grid-template-columns:1fr}.srow{grid-template-columns:1fr}.team-grid{grid-template-columns:1fr;max-width:340px;margin:0 auto}}
+</style>
+</head>
+<body>
+<header id="hdr" role="banner">
+  <div class="hdr-inner">
+    <a href="index.html" class="logo"><span class="logo-ring"><i class="fa-solid fa-gem" aria-hidden="true"></i></span>Aura <em>Archive</em></a>
+    <nav class="nav" aria-label="Primary"><a href="index.html" class="nl">Home</a><a href="about.html" class="nl act">About</a><a href="gallery.html" class="nl">Gallery</a><a href="services.html" class="nl">Collections</a><a href="staff.html" class="nl">Artisans</a><a href="menu.html" class="nl">The Thread</a><a href="contact.html" class="nl">Contact</a></nav>
+    <div class="nav-acts"><button class="ni" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button><button class="ni" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></button><button class="ni" aria-label="Bag"><i class="fa-solid fa-bag-shopping"></i></button></div>
+    <button class="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mob"><button class="mob-x" aria-label="Close"><i class="fa-solid fa-xmark"></i></button><a href="index.html" class="ml">Home</a><a href="about.html" class="ml">About</a><a href="gallery.html" class="ml">Gallery</a><a href="services.html" class="ml">Collections</a><a href="staff.html" class="ml">Artisans</a><a href="menu.html" class="ml">The Thread</a><a href="contact.html" class="ml">Contact</a></nav>
+
+<main>
+
+<section class="pg-hero" aria-label="About Aura Archive">
+  <div class="pg-hero-bg" style="background-image:url('images/about-hero.jpg')" role="img" aria-label="Overhead view of cream linen fabric rolls and artisan tools in a Melbourne atelier"></div>
+  <div class="wrap"><span class="eyebrow">Our Story</span><h1>Born from Belief and courage</h1><p>We started Aura Archive with one conviction — that fashion could be slow, on budget, and still extraordinary.</p></div>
+</section>
+
+
+<section class="miss" aria-label="Brand Mission">
+  <div class="miss-img rvl"><img src="images/mission.jpg" alt="Founder Jatin Sirohi, examining a bolt of cream silk in the Newport studio in soft natural window light" loading="lazy"/></div>
+  <div class="miss-txt rvr">
+    <div class="miss-inner">
+      <span class="eyebrow">Why We Serve</span>
+      <h2>"Fashion should not always be wallet breaking, Fashion on budget can be classy too."</h2>
+      <p>Aura Archive was founded in Melbourne's Newport quarter in 2022. A couple who had limited resources but huge dreams and even bigger visions. We began with ten garments, two suppliers, and one belief — slow and steady wins the race.</p>
+      <p>Today, we partner with 70 artisans across five countries. Every piece is hand made with care. Nothing enters our shelves if we dont love it.</p>
+      <a href="schedule.html" class="btn btn-gd">Visit the Studio</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="srow" aria-label="Brand statistics">
+  <div class="scell rv"><span class="sn">4<em>+</em></span><span class="sl">Years of Slow Fashion</span></div>
+  <div class="scell rv" style="transition-delay:.1s"><span class="sn">70</span><span class="sl">Artisan Partnerships</span></div>
+  <div class="scell rv" style="transition-delay:.2s"><span class="sn">5</span><span class="sl">Countries of Origin</span></div>
+  <div class="scell rv" style="transition-delay:.3s"><span class="sn">0<em>%</em></span><span class="sl">Synthetic Fibres</span></div>
+</section>
+
+
+<section class="sec" aria-label="Our Values">
+  <div class="wrap">
+    <div class="tc rv" style="margin-bottom:48px"><span class="eyebrow">What We Stand For</span><h2>Our Values</h2><span class="gold-rule"></span></div>
+    <div class="vals">
+      <div class="vc rv"><i class="fa-solid fa-seedling vc-icon" aria-hidden="true"></i><h3>Ethical Sourcing</h3><p>Every fabric is sourced from field to your wardrobe. We work only with suppliers who share our commitment to fair wages, safe conditions, and honest practices.</p></div>
+      <div class="vc rv" style="transition-delay:.1s"><i class="fa-solid fa-clock vc-icon" aria-hidden="true"></i><h3>Slow but commited</h3><p>We release four curated edits per year — no more, no less, Each collection is planned 14 months in advance, allowing time for true craftsmanship rather than reactive production.</p></div>
+      <div class="vc rv" style="transition-delay:.2s"><i class="fa-solid fa-infinity vc-icon" aria-hidden="true"></i><h3>Timeless Quality</h3><p>We design against trends. A piece from our 2022 Permanent Collection sits beside a 2026 Seasonal Edit without incongruity — that is the standard we hold ourselves to.</p></div>
+      <div class="vc rv"><i class="fa-solid fa-hands-holding vc-icon" aria-hidden="true"></i><h3>Artisan Partnership</h3><p>Our makers are credited, compensated fairly, and celebrated. Many feature in The Thread. Their stories are as much a part of the garment as the designig and stitching itself.</p></div>
+      <div class="vc rv" style="transition-delay:.1s"><i class="fa-solid fa-recycle vc-icon" aria-hidden="true"></i><h3>Circular Thinking</h3><p>We offer a garment trade in programme as well. Every piece that comes back is either thrifted or composted. Nothing is wasted. Nothing ends in landfill.</p></div>
+      <div class="vc rv" style="transition-delay:.2s"><i class="fa-solid fa-globe vc-icon" aria-hidden="true"></i><h3>Climate Accountability</h3><p>Since 2023 we have been carbon-neutral across our entire supply chain. By 2028 we aim to be carbon-negative — sequestering more than we emit, every year.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tl-sec" aria-label="Our History">
+  <div class="wrap">
+    <div class="tc rv" style="margin-bottom:56px"><span class="eyebrow">Our Journey</span><h2>A Path to Decade and beyond</h2><span class="gold-rule"></span></div>
+    <div class="tl">
+      <div class="tli rv"><div class="tlt"><span class="tly">2022</span><h4>Founded in Newport</h4><p>Founders Jatin Sirohi and Ashima Sirohi open Aura Archive in a Newport laneway with ten garments and one shared philosophy.</p></div><div class="tld"><div class="tld-dot"></div></div><div class="tlb"></div></div>
+      <div class="tli rv"><div class="tlt"><span class="tly">2023</span><h4>Artisan Residency Programme</h4><p>We host six international artisans per year in our Melbourne studio, sharing their craft through public workshops and The Thread.</p></div><div class="tld"><div class="tld-dot"></div></div><div class="tlb"></div></div>
+            <div class="tli rv"><div class="tlb"></div><div class="tld"><div class="tld-dot"></div></div><div class="tlt"><span class="tly">2023</span><h4>Carbon Neutral Certified</h4><p>Achieved full supply-chain carbon neutrality — one of the first fashion boutiques in Australia to do so.</p></div></div>
+      <div class="tli rv"><div class="tlb"></div><div class="tld"><div class="tld-dot"></div></div><div class="tlt"><span class="tly">2024</span><h4>The Permanent Collection</h4><p>Launch of our foundational capsule — 24 timeless pieces designed to be worn for a lifetime, not a season.</p></div></div>
+      <div class="tli rv"><div class="tlt"><span class="tly">2025</span><h4>The Thread Launches</h4><p>Our digital magazine brings the stories of makers, fibres, and philosophy directly to our community.</p></div><div class="tld"><div class="tld-dot"></div></div><div class="tlb"></div></div>
+            <div class="tli rv"><div class="tlb"></div><div class="tld"><div class="tld-dot"></div></div><div class="tlt"><span class="tly">2026</span><h4>New Digital Flagship</h4><p>The redesigned Aura Archive platform — merging editorial storytelling with a beautiful, intuitive shopping experience.</p></div></div>
+
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-label="Our Team">
+  <div class="wrap">
+    <div class="tc rv" style="margin-bottom:48px"><span class="eyebrow">The People</span><h2>Minds Behind the Archive</h2><span class="gold-rule"></span></div>
+    <div class="team-grid">
+      <div class="t-card rv"><div class="t-photo"><img src="images/team-1.jpg" alt="Portrait of Jatin Sirohi, Co-Founder and Creative Director, in a light-filled atelier wearing a cream linen dress" loading="lazy"/></div><span class="eyebrow">Co-Founder &amp; Creative Director</span><h3>Jatin Sirohi</h3><p>With roots in Paris couture and Melbourne street culture, Jatin brings a rare tension to every collection — rigorously structured yet effortlessly worn.</p></div>
+      <div class="t-card rv" style="transition-delay:.12s"><div class="t-photo"><img src="images/team-2.jpg" alt="Portrait of Ashima Sirohi, Co-Founder and Director of Sourcing, in natural outdoor light among textile samples" loading="lazy"/></div><span class="eyebrow">Co-Founder &amp; Director of Sourcing</span><h3>Ashima Sirohi</h3><p>Ash has spent two decades mapping ethical supply chains across six continents. Every supplier in our network exists because Ash vetted them personally.</p></div>
+      <div class="t-card rv" style="transition-delay:.24s"><div class="t-photo"><img src="images/team-3.jpg" alt="Portrait of Amisha Basnet, Head of Editorial, at a desk covered in fabric swatches and editorial notebooks" loading="lazy"/></div><span class="eyebrow">Head of Editorial</span><h3>Amisha Basnet</h3><p>Former features editor at Vogue Australia, Amisha leads The Thread with the conviction that fashion journalism should hold the industry as accountable as it celebrates it.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section style="background:var(--cream2);border-top:1px solid var(--bdr)" aria-label="Press coverage">
+  <div class="wrap"><div class="tc" style="margin-bottom:30px;padding-top:48px"><span class="eyebrow">As Featured In</span></div>
+  <div class="press"><span class="pname">Vogue</span><span class="pname">Harper's Bazaar</span><span class="pname">The Guardian</span><span class="pname">Wallpaper*</span><span class="pname">Broadsheet</span></div></div>
+</section>
+
+<section style="padding:88px 0;text-align:center;background:var(--parch)" aria-label="Call to action">
+  <div class="wrap"><span class="eyebrow">Come and See Us</span><h2 class="rv">Experience the Archive in Person</h2><span class="gold-rule"></span>
+  <p class="rv" style="max-width:420px;margin:0 auto 32px">Our Newport studio is open Monday through Saturday. Book a private styling appointment or simply come and feel the fabric.</p>
+  <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap"><a href="schedule.html" class="btn btn-fl rv">Book a Visit</a><a href="contact.html" class="btn btn-dk rv" style="transition-delay:.1s">Contact Us</a></div></div>
+</section>
+</main>
+
+<footer role="contentinfo">
+  <div class="wrap">
+    <div class="ft">
+      <div><div class="flogo"><span class="logo-ring" style="color:#fff"><i class="fa-solid fa-gem fa-xs"></i></span>Aura <em>Archive</em></div><p class="fabout">Slow fashion for the considered wardrobe. Ethically sourced, thoughtfully hand made, endlessly worn.</p><div class="socials" aria-label="Social media"><a href="#" class="sb" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="#" class="sb" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="#" class="sb" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a><a href="#" class="sb" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a><a href="#" class="sb" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a><a href="#" class="sb" aria-label="Google +"><i class="fa-brands fa-google"></i></a></div></div>
+      <div><p class="ftitle">Collections</p><ul class="flinks"><li><a href="services.html">Permanent Collection</a></li><li><a href="services.html">Seasonal Edits</a></li><li><a href="gallery.html">Lookbook</a></li></ul></div>
+      <div><p class="ftitle">The Thread</p><ul class="flinks"><li><a href="menu.html">Latest Stories</a></li><li><a href="staff.html">Artisan Spotlights</a></li><li><a href="events.html">Events</a></li></ul></div>
+      <div><p class="ftitle">Studio</p><ul class="flinks"><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li><li><a href="schedule.html">Book a Visit</a></li><li><a href="reference.html">References</a></li></ul></div>
+    </div>
+    <div class="fbot"><p class="fcopy">&copy; 2026 Aura Archive Pty Ltd. All rights reserved.</p><div class="fleg"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Accessibility</a></div></div>
+  </div>
+  <div class="w3cbadge"><a href="https://validator.w3.org/check?uri=referer" target="_blank"><img src="https://www.w3.org/Icons/valid-html401" alt="Valid HTML" width="88" height="31" loading="lazy"/></a></div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+document.querySelectorAll('.vc').forEach(function(c){
+  c.addEventListener('dblclick',function(){
+    var t=c.querySelector('h3').textContent,p=c.querySelector('p').textContent;
+    var w=window.open('','vd','width=500,height:290,left=160,top=140');
+    w.document.write('<html><head><title>'+t+'</title><style>body{font-family:Georgia,serif;background:#F7F3ED;padding:44px;line-height:1.75}h2{color:#B49A6A;margin-bottom:14px;font-size:1.4rem}p{color:#5A5A5A;font-size:.9rem}button{margin-top:22px;padding:10px 26px;background:#1C1C1C;color:#F7F3ED;border:none;cursor:pointer;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase}</style></head><body><h2>'+t+'</h2><p>'+p+'</p><button onclick="window.close()">Close</button></body></html>');
+  });
+});
+</script>
+</body>
+</html>
